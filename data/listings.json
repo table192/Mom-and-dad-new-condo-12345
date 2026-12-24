@@ -1,0 +1,439 @@
+{
+  "generated": "2026-12-24",
+  "criteria": "2BR condo, >=1,200 sq ft (target ~1,500), ~$300k, first floor or elevator, Huntersville to Statesville I-77 corridor, active",
+  "notes": [
+    "Huntersville: no active condos matched. Zillow and Realtor.com showed no Huntersville-address condo for sale in range; the Huntersville 2BR townhomes checked (Tanners Creek, Edgewood Preserve, Monteith Park) have bedrooms upstairs.",
+    "Davidson: no active condo met size, price and floor together. 797 Peninsula Dr is a third-floor unit; 713 Northeast Dr is first floor but 1,098 sq ft at $395k.",
+    "Troutman: no condos for sale.",
+    "Drive distances are OSRM routing estimates from listing coordinates; POIs geocoded with OpenStreetMap Nominatim."
+  ],
+  "excluded_upper_floor": [
+    {
+      "address": "9031 McDowell Creek Ct, Cornelius",
+      "price": 253900,
+      "sqft": 1238,
+      "reason": "Entry floor 3"
+    },
+    {
+      "address": "17257 Doe Valley Ct, Cornelius",
+      "price": 224900,
+      "sqft": 1210,
+      "reason": "Entry level 3 (top floor)"
+    },
+    {
+      "address": "16648 Amberside Rd, Cornelius",
+      "price": 274900,
+      "sqft": 1452,
+      "reason": "Entry floor 2"
+    },
+    {
+      "address": "17215 Doe Valley Ct, Cornelius",
+      "price": 288900,
+      "sqft": 1458,
+      "reason": "Entry floor 2"
+    },
+    {
+      "address": "922 Mallard Head Ln, Mooresville",
+      "price": 250000,
+      "sqft": 1204,
+      "reason": "Second-floor unit"
+    },
+    {
+      "address": "110 Steam Engine Dr Unit 204, Mooresville",
+      "price": 238000,
+      "sqft": 1411,
+      "reason": "Bedrooms on upper floor"
+    },
+    {
+      "address": "205 S Academy St, Mooresville",
+      "price": 274900,
+      "sqft": 1334,
+      "reason": "Two-story unit, bedrooms on upper level"
+    }
+  ],
+  "listings": [
+    {
+      "id": "19759-deer-valley",
+      "category": "match",
+      "rank": 1,
+      "address": "19759 Deer Valley Dr, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Alexander Chase",
+      "status": "Active",
+      "price": 299900,
+      "hoa_monthly": 267.67,
+      "hoa_includes": "Not itemized on this listing. The community page says Alexander Chase condo dues cover water, sewer, trash, exterior maintenance and repairs, lawn care, pool, clubhouse and fitness center.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1490,
+      "floor_or_elevator": "First floor / main level. MLS 'Entry Level: 1'; listing says 'main-level end unit ... with no stairs to climb'; Realtor.com tags it 'Single story'.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4437455/19759-deer-valley-dr-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/19759-Deer-Valley-Dr-Cornelius-NC-28031/63811571_zpid/",
+        "https://www.realtor.com/realestateandhomes-detail/19759-Deer-Valley-Dr_Cornelius_NC_28031_M59144-64139"
+      ],
+      "summary": "Best overall fit: 1,490 sq ft end unit, 2 bed / 2 bath, exactly on budget at $299,900, first-floor main-level living with no stairs, 1-car garage, close to Birkdale and Atrium Health Lake Norman.",
+      "hoa_vetting": "Managed by Main Street Management. Per housesincharlotte.com/cornelius/alexander-chase/: built 2002–2007, mostly three-story secure-entry buildings with one-level units and NO elevator mentioned, so only a first-floor unit works. Condo dues run about $180–$270/mo and cover water, sewer, trash, exterior maintenance and repairs, lawn care, pool, clubhouse and fitness center. Rentals are capped at 20% and the cap has been reached in recent years. I found no news or forum reports of special assessments, lawsuits, or structural problems for Alexander Chase, but resident reviews specific to this complex were sparse. Main Street Management Group (Cornelius) manages Alexander Chase and Edinburgh Square. Its aggregated review scores are middling: 3.6/5 from 89 reviews on Birdeye (https://reviews.birdeye.com/main-street-management-group-156987068480115) and 3.8/5 from 56 reviews on AllBiz. Complaints quoted on Yahoo Local (https://local.yahoo.com/info-63740874-main-street-management-group-cornelius/) are about poor callbacks and landscaping follow-up, and they name other communities (e.g., Caldwell Station), not this one. I couldn't open Yelp or BBB (403), and Reddit blocked automated search (403).",
+      "red_flags": [
+        "No complex-specific red flags found, but public resident reviews are thin. Before an offer, ask for the HOA budget, reserve study, and any planned assessments.",
+        "The management company has middling reviews (3.6/5 on Birdeye)."
+      ],
+      "conveniences": "Atrium Health Lake Norman hospital 1.4 mi (about 4 min); Publix Magnolia Plaza 2.0 mi (6 min); CVS at Birkdale 2.0 mi (5 min); Harris Teeter Jetton Village 2.1 mi (6 min); ALDI 2.7 mi; Walgreens downtown Cornelius 2.7 mi; Jetton Park 2.7 mi; Birkdale Village about 1 mi by the McDowell Creek Greenway (2.9 mi by car); Novant Health Huntersville Medical Center 5.9 mi (12 min); I-77 Exit 28 nearby. Drive times are OSRM estimates.",
+      "near_miss_note": null,
+      "notes": "62 days on Zillow. One Realtor.com search-results page showed a 'Pending' badge that belonged to the card before it; the detail pages on Realtor.com, Zillow, and housesincharlotte all show Active / for sale as of Dec 24, 2026. Worth a quick browser check.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1794237518/93/93_4437455_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1794237519/93/93_4437455_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1794237520/93/93_4437455_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1794237522/93/93_4437455_04.jpg"
+      ],
+      "photo_files": [
+        "photos/19759-deer-valley_01.jpg",
+        "photos/19759-deer-valley_02.jpg",
+        "photos/19759-deer-valley_03.jpg",
+        "photos/19759-deer-valley_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "17015-doe-valley",
+      "category": "match",
+      "rank": 2,
+      "address": "17015 Doe Valley Ct, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Alexander Chase",
+      "status": "Active",
+      "price": 264900,
+      "hoa_monthly": 213.27,
+      "hoa_includes": "Not itemized on this listing. The community page says Alexander Chase condo dues cover water, sewer, trash, exterior maintenance and repairs, lawn care, pool, clubhouse and fitness center.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1250,
+      "floor_or_elevator": "First floor. MLS 'Entry Floor Number: 1'; listing says 'First-floor controlled access entry with absolutely no steps to enter or anywhere inside the home'.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4444601/17015-doe-valley-ct-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/17015-Doe-Valley-Ct-Cornelius-NC-28031/69570444_zpid/",
+        "https://www.coldwellbankerhomes.com/nc/cornelius/17015-doe-valley-ct/pid_74918783/"
+      ],
+      "summary": "First-floor, no-step 2 bed / 2 bath plus flex room, 1,250 sq ft, $35k under budget, lowest HOA of the Cornelius matches. Smaller than the 1,500 sq ft target but above the 1,200 minimum. Building #3.",
+      "hoa_vetting": "Managed by Main Street Management. Per housesincharlotte.com/cornelius/alexander-chase/: built 2002–2007, mostly three-story secure-entry buildings with one-level units and NO elevator mentioned, so only a first-floor unit works. Condo dues run about $180–$270/mo and cover water, sewer, trash, exterior maintenance and repairs, lawn care, pool, clubhouse and fitness center. Rentals are capped at 20% and the cap has been reached in recent years. I found no news or forum reports of special assessments, lawsuits, or structural problems for Alexander Chase, but resident reviews specific to this complex were sparse. Main Street Management Group (Cornelius) manages Alexander Chase and Edinburgh Square. Its aggregated review scores are middling: 3.6/5 from 89 reviews on Birdeye (https://reviews.birdeye.com/main-street-management-group-156987068480115) and 3.8/5 from 56 reviews on AllBiz. Complaints quoted on Yahoo Local (https://local.yahoo.com/info-63740874-main-street-management-group-cornelius/) are about poor callbacks and landscaping follow-up, and they name other communities (e.g., Caldwell Station), not this one. I couldn't open Yelp or BBB (403), and Reddit blocked automated search (403).",
+      "red_flags": [
+        "No complex-specific red flags found; resident reviews are thin.",
+        "The management company has middling reviews (3.6/5 on Birdeye)."
+      ],
+      "conveniences": "Atrium Health Lake Norman hospital 1.4 mi (about 4 min); Publix Magnolia Plaza 2.0 mi (6 min); CVS at Birkdale 2.0 mi (5 min); Harris Teeter Jetton Village 2.1 mi (6 min); ALDI 2.7 mi; Walgreens downtown Cornelius 2.7 mi; Jetton Park 2.7 mi; Birkdale Village about 1 mi by the McDowell Creek Greenway (2.9 mi by car); Novant Health Huntersville Medical Center 5.9 mi (12 min); I-77 Exit 28 nearby. Drive times are OSRM estimates.",
+      "near_miss_note": null,
+      "notes": "Listed about 27 days. Coldwell Banker shows Status: Active.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1795870030/93/93_4444601_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1795870228/93/93_4444601_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1795870230/93/93_4444601_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1795870231/93/93_4444601_04.jpg"
+      ],
+      "photo_files": [
+        "photos/17015-doe-valley_01.jpg",
+        "photos/17015-doe-valley_02.jpg",
+        "photos/17015-doe-valley_03.jpg",
+        "photos/17015-doe-valley_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "8661-edinburgh-square",
+      "category": "match",
+      "rank": 3,
+      "address": "8661 Edinburgh Square Dr, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Edinburgh Square",
+      "status": "Active",
+      "price": 325000,
+      "hoa_monthly": 340.46,
+      "hoa_includes": "Not itemized on this listing. The community page says Edinburgh Square condo dues cover water and sewer, exterior maintenance and building insurance, lawn care, elevator upkeep, pool and clubhouse.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1233,
+      "floor_or_elevator": "Second-floor unit, reached by elevator. Listing: 'ELEVATOR access directly to the second-floor residence'; Realtor.com lists 'Elevator: Yes'. One-car garage.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4440792/8661-edinburgh-square-dr-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/8661-Edinburgh-Square-Dr-Cornelius-NC-28031/80445739_zpid/",
+        "https://www.coldwellbankerhomes.com/nc/cornelius/8661-edinburgh-square-dr/pid_74997731/"
+      ],
+      "summary": "Elevator building with a private garage, one-level 2 bed / 2 bath unit of 1,233 sq ft. $25k over the $300k target and the highest HOA of the matches ($340/mo).",
+      "hoa_vetting": "Managed by Main Street Management. Per housesincharlotte.com/cornelius/edinburgh-square/: built 1999–2007; most condos are one-level with a private garage, and many buildings have elevators. I found no news or forum reports of special assessments, lawsuits, or elevator outages for Edinburgh Square. Resident reviews specific to the complex were sparse. Main Street Management Group (Cornelius) manages Alexander Chase and Edinburgh Square. Its aggregated review scores are middling: 3.6/5 from 89 reviews on Birdeye (https://reviews.birdeye.com/main-street-management-group-156987068480115) and 3.8/5 from 56 reviews on AllBiz. Complaints quoted on Yahoo Local (https://local.yahoo.com/info-63740874-main-street-management-group-cornelius/) are about poor callbacks and landscaping follow-up, and they name other communities (e.g., Caldwell Station), not this one. I couldn't open Yelp or BBB (403), and Reddit blocked automated search (403).",
+      "red_flags": [
+        "Elevator dependence: ask about the elevator's maintenance history and any outages.",
+        "Price is $25,000 over $300k, and HOA is $340/mo.",
+        "No complex-specific red flags found; reviews are thin."
+      ],
+      "conveniences": "Publix Magnolia Plaza 0.4 mi (2 min; reachable by greenway); Harris Teeter Jetton Village 0.8 mi (4 min); ALDI 1.4 mi; Jetton Park 1.4 mi; CVS at Birkdale 2.1 mi; Atrium Health Lake Norman 2.4 mi (6 min); Birkdale Village 2.9 mi; Novant Health Huntersville Medical Center 6.5 mi (13 min).",
+      "near_miss_note": "Over budget by $25,000.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1796407650/93/93_4440792_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1796412961/93/93_4440792_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1796412959/93/93_4440792_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1796412957/93/93_4440792_04.jpg"
+      ],
+      "photo_files": [
+        "photos/8661-edinburgh-square_01.jpg",
+        "photos/8661-edinburgh-square_02.jpg",
+        "photos/8661-edinburgh-square_03.jpg",
+        "photos/8661-edinburgh-square_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "625-davie",
+      "category": "match",
+      "rank": 4,
+      "address": "625 Davie Ave, Statesville, NC 28677",
+      "city": "Statesville",
+      "community": "Victoria Anne Condos",
+      "status": "Active",
+      "price": 268999,
+      "hoa_monthly": 150,
+      "hoa_includes": "Not listed. Listing mentions 'no lawn mowing'.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1306,
+      "floor_or_elevator": "Single-level, entry level 1. MLS 'Entry Level: 1'; listing: 'comfortable single-level living'; Realtor.com: 'Levels: One', 'Single story'. Two-car garage.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4429567/625-davie-ave-statesville-nc-28677/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/625-Davie-Ave-Statesville-NC-28677/6086927_zpid/",
+        "https://www.realtor.com/realestateandhomes-detail/625-Davie-Ave_Statesville_NC_28677_M64852-30383"
+      ],
+      "summary": "Single-level 2 bed / 2 bath, 1,306 sq ft, all-brick, two-car garage, lowest HOA ($150/mo), walkable to historic downtown Statesville. Farthest from Huntersville (about 25 mi north on I-77).",
+      "hoa_vetting": "Association name: Victoria Anne. I found no resident reviews, news stories, special assessments, or lawsuits for Victoria Anne Condos or its association in web searches. That's an absence of information, not a clean bill of health, so request HOA documents.",
+      "red_flags": [
+        "No public reviews found for this association.",
+        "Listing says it is 'back on the market at no fault of the seller' after a prior contract and that it 'has already been inspected'. Ask for that inspection report.",
+        "Some portals showed $269,999 earlier; current MLS price is $268,999.",
+        "Far from Huntersville."
+      ],
+      "conveniences": "Food Lion (947 Davie Ave) 0.4 mi (2 min); Walgreens (Stockton St) 0.4 mi; CVS (N Center St) 0.7 mi; Iredell Memorial Hospital 0.9 mi (3 min); Walmart Supercenter 2.0 mi; Duke Health Lake Norman Hospital about 18 mi (25 min).",
+      "near_miss_note": null,
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1797441315/93/93_4429567_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1797441316/93/93_4429567_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1797441318/93/93_4429567_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1797441319/93/93_4429567_04.jpg"
+      ],
+      "photo_files": [
+        "photos/625-davie_01.jpg",
+        "photos/625-davie_02.jpg",
+        "photos/625-davie_03.jpg",
+        "photos/625-davie_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "21160-cold-spring",
+      "category": "near_miss",
+      "rank": 5,
+      "address": "21160 Cold Spring Ln, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Lake Crest",
+      "status": "Active",
+      "price": 332000,
+      "hoa_monthly": 300,
+      "hoa_includes": "Listing: 'HOA takes care of lawn maintenance'.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1173,
+      "floor_or_elevator": "First floor / one level. MLS 'Entry Floor Number: 1'; listing: 'one-level floor plan with no interior steps'.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4428284/21160-cold-spring-ln-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/21160-Cold-Spring-Ln-Cornelius-NC-28031/6120452_zpid/"
+      ],
+      "summary": "End-unit, one-level, first-floor 2 bed / 2 bath in Lake Crest, Cornelius, with a sunroom.",
+      "hoa_vetting": "Listing names the association as 'CSI' (likely CSI Community Management). I found no resident reviews or news about Lake Crest. Homes-by-Marco lists Lake Crest HOA fees at $275–$300/mo.",
+      "red_flags": [
+        "Under the 1,200 sq ft minimum (1,173 sq ft).",
+        "$32,000 over the $300k target (an earlier listing snapshot showed $342,000, so it has been reduced)."
+      ],
+      "conveniences": "ALDI 0.6 mi (2 min); Harris Teeter Jetton Village 1.5 mi; Publix 1.5 mi; Walgreens downtown Cornelius 1.8 mi; Atrium Health Lake Norman 3.0 mi (7 min); Novant Health Huntersville Medical Center 6.7 mi.",
+      "near_miss_note": "Near miss: 1,173 sq ft is below the 1,200 minimum, and $332,000 is over budget.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1790551914/93/93_4428284_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1791415779/93/93_4428284_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1791415780/93/93_4428284_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1791415781/93/93_4428284_04.jpg"
+      ],
+      "photo_files": [
+        "photos/21160-cold-spring_01.jpg",
+        "photos/21160-cold-spring_02.jpg",
+        "photos/21160-cold-spring_03.jpg",
+        "photos/21160-cold-spring_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "215-knops-nob",
+      "category": "near_miss",
+      "rank": 6,
+      "address": "215 Knops Nob Rd, Mooresville, NC 28115",
+      "city": "Mooresville",
+      "community": "Northgate Off Main",
+      "status": "Active",
+      "price": 324900,
+      "hoa_monthly": 259.09,
+      "hoa_includes": "Listing: 'HOA dues include maintenance on the exterior, including roof and lawn maintenance.'",
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1562,
+      "floor_or_elevator": "One-level, entry level 1. MLS 'Entry Floor Number: 1'; listing: \"One-level living at it's best\"; Realtor.com 'Levels: One'. Attached garage.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4402529/215-knops-nob-rd-mooresville-nc-28115/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/215-Knops-Nob-Rd-Mooresville-NC-28115/445809548_zpid/"
+      ],
+      "summary": "One-level 3 bed / 2 bath condo-style home, 1,562 sq ft, gated entrance, walkable to downtown Mooresville. Has a handicap grab bar by the hall shower.",
+      "hoa_vetting": "I found no resident reviews or news about the Northgate Off Main association.",
+      "red_flags": [
+        "3 bedrooms, not 2.",
+        "$24,900 over the $300k target.",
+        "About 160 days on market, which may leave room to negotiate."
+      ],
+      "conveniences": "Food Lion (971 N Main St) 0.3 mi (2 min); CVS (N Main St) 1.3 mi (4 min); Harris Teeter Town Center 6.1 mi; Duke Health Lake Norman Hospital about 5.2 mi (13 min).",
+      "near_miss_note": "Near miss: 3BR and about $25k over budget, but one-level and 1,562 sq ft.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1790803410/93/93_4402529_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1790803411/93/93_4402529_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1790803412/93/93_4402529_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1790803413/93/93_4402529_04.jpg"
+      ],
+      "photo_files": [
+        "photos/215-knops-nob_01.jpg",
+        "photos/215-knops-nob_02.jpg",
+        "photos/215-knops-nob_03.jpg",
+        "photos/215-knops-nob_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "1328-radio",
+      "category": "near_miss",
+      "rank": 7,
+      "address": "1328 Radio Rd, Statesville, NC 28625",
+      "city": "Statesville",
+      "community": "Indian Ridge (Indian Ridge Cluster Homes II)",
+      "status": "Active",
+      "price": 325000,
+      "hoa_monthly": 250,
+      "hoa_includes": "Listing: 'The HOA handles all exterior building maintenance and landscaping.'",
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1407,
+      "floor_or_elevator": "Main-level living, entry level 1. MLS 'Entry Floor Number: 1'; all bedrooms and baths on Main; Realtor.com 'Levels: One'. Unfinished walk-out basement below.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4408134/1328-radio-rd-statesville-nc-28625/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/1328-Radio-Rd-Statesville-NC-28625/6088680_zpid/"
+      ],
+      "summary": "Full-brick 3 bed / 2 bath condo, 1,407 sq ft on the main level, plus an unfinished basement and a one-car garage.",
+      "hoa_vetting": "Association: Indian Ridge Cluster Homes II. I found no resident reviews or news specific to this association.",
+      "red_flags": [
+        "3 bedrooms, not 2.",
+        "$25,000 over the $300k target.",
+        "Check whether there are steps at the front entrance."
+      ],
+      "conveniences": "Iredell Memorial Hospital 1.5 mi (5 min); Walmart 1.7 mi; CVS 1.8 mi; Food Lion (Davie Ave) 1.9 mi; Walgreens 1.9 mi; Statesville Greenway nearby.",
+      "near_miss_note": "Near miss: 3BR and $25k over budget.",
+      "photo_urls": [
+        "https://photos.zillowstatic.com/fp/554fd15212be2e3fae271cff412f6837-uncropped_scaled_within_1536_1152.jpg",
+        "https://photos.zillowstatic.com/fp/919f3373f78dab9555aa0211ee7c5a81-uncropped_scaled_within_1536_1152.jpg",
+        "https://photos.zillowstatic.com/fp/b742e33d96dcdc186d3dc43b5a690ad4-uncropped_scaled_within_1536_1152.jpg",
+        "https://photos.zillowstatic.com/fp/9d0f88b93f8f25bec2c8217c6bfdaed9-uncropped_scaled_within_1536_1152.jpg"
+      ],
+      "photo_files": [
+        "photos/1328-radio_01.jpg",
+        "photos/1328-radio_02.jpg",
+        "photos/1328-radio_03.jpg",
+        "photos/1328-radio_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "21252-hickory",
+      "category": "near_miss",
+      "rank": 8,
+      "address": "21252 Hickory St, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Mill Creek",
+      "status": "Active (tenant-occupied)",
+      "price": 320000,
+      "hoa_monthly": 278.3,
+      "hoa_includes": "Not listed.",
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1388,
+      "floor_or_elevator": "First floor. MLS 'Entry Level: 1'; listing: 'This first floor condo' / 'main-level living'.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4293001/21252-hickory-st-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/21252-Hickory-St-Cornelius-NC-28031/65014285_zpid/"
+      ],
+      "summary": "First-floor 3 bed / 2 bath condo in downtown Cornelius, 1,388 sq ft.",
+      "hoa_vetting": "Mill Creek Condominium Unit Owners Association. A third-party review site summary showed about 4.1★ from 21 reviews with some communication complaints; I didn't open the underlying reviews. A 2025 reserve study PDF for 'Mill Creek Condominium Association' exists (millcreekcondosfh.com), but I couldn't confirm it's the same association.",
+      "red_flags": [
+        "Currently rented until November 2027, so the parents couldn't move in soon.",
+        "3 bedrooms.",
+        "$20,000 over budget.",
+        "About 482 days on Zillow."
+      ],
+      "conveniences": "Walgreens downtown Cornelius 0.3 mi; Harris Teeter (Catawba Ave) 0.4 mi (2 min); Food Lion (N Main St) nearby; Atrium Health Lake Norman 2.3 mi.",
+      "near_miss_note": "Near miss: leased through Nov 2027, 3BR, $320k.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1787929800/93/93_4293001_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1787930034/93/93_4293001_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1787930017/93/93_4293001_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1787930000/93/93_4293001_04.jpg"
+      ],
+      "photo_files": [
+        "photos/21252-hickory_01.jpg",
+        "photos/21252-hickory_02.jpg",
+        "photos/21252-hickory_03.jpg",
+        "photos/21252-hickory_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    },
+    {
+      "id": "16742-amberside",
+      "category": "near_miss",
+      "rank": 9,
+      "address": "16742 Amberside Rd E, Cornelius, NC 28031",
+      "city": "Cornelius",
+      "community": "Alexander Chase",
+      "status": "Active",
+      "price": 229000,
+      "hoa_monthly": 253,
+      "hoa_includes": "Not itemized on this listing. The community page says Alexander Chase condo dues cover water, sewer, trash, exterior maintenance, lawn care and amenities.",
+      "beds": 2,
+      "baths": 2,
+      "sqft": 1157,
+      "floor_or_elevator": "First floor. MLS 'Entry Level: 1'; listing: 'This first floor unit'.",
+      "listing_url": "https://www.housesincharlotte.com/property-search/detail/93/4354653/16742-amberside-rd-e-cornelius-nc-28031/",
+      "other_urls": [
+        "https://www.zillow.com/homedetails/16742-Amberside-Rd-Cornelius-NC-28031/80454785_zpid/"
+      ],
+      "summary": "First-floor 2 bed / 2 bath in Alexander Chase, well under budget, sold as-is.",
+      "hoa_vetting": "Managed by Main Street Management. Per housesincharlotte.com/cornelius/alexander-chase/: built 2002–2007, mostly three-story secure-entry buildings with one-level units and NO elevator mentioned, so only a first-floor unit works. Condo dues run about $180–$270/mo and cover water, sewer, trash, exterior maintenance and repairs, lawn care, pool, clubhouse and fitness center. Rentals are capped at 20% and the cap has been reached in recent years. I found no news or forum reports of special assessments, lawsuits, or structural problems for Alexander Chase, but resident reviews specific to this complex were sparse. Main Street Management Group (Cornelius) manages Alexander Chase and Edinburgh Square. Its aggregated review scores are middling: 3.6/5 from 89 reviews on Birdeye (https://reviews.birdeye.com/main-street-management-group-156987068480115) and 3.8/5 from 56 reviews on AllBiz. Complaints quoted on Yahoo Local (https://local.yahoo.com/info-63740874-main-street-management-group-cornelius/) are about poor callbacks and landscaping follow-up, and they name other communities (e.g., Caldwell Station), not this one. I couldn't open Yelp or BBB (403), and Reddit blocked automated search (403).",
+      "red_flags": [
+        "1,157 sq ft is below the 1,200 minimum.",
+        "Sold as-is.",
+        "Realtor.com search results showed it as Contingent at one point, but the housesincharlotte MLS page shows Active today."
+      ],
+      "conveniences": "Atrium Health Lake Norman hospital 1.4 mi (about 4 min); Publix Magnolia Plaza 2.0 mi (6 min); CVS at Birkdale 2.0 mi (5 min); Harris Teeter Jetton Village 2.1 mi (6 min); ALDI 2.7 mi; Walgreens downtown Cornelius 2.7 mi; Jetton Park 2.7 mi; Birkdale Village about 1 mi by the McDowell Creek Greenway (2.9 mi by car); Novant Health Huntersville Medical Center 5.9 mi (12 min); I-77 Exit 28 nearby. Drive times are OSRM estimates.",
+      "near_miss_note": "Near miss: 1,157 sq ft is below the minimum; status should be confirmed.",
+      "photo_urls": [
+        "https://cdn.listingphotos.sierrastatic.com/large/v1789715886/93/93_4354653_01.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1789715878/93/93_4354653_02.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1789715874/93/93_4354653_03.jpg",
+        "https://cdn.listingphotos.sierrastatic.com/large/v1789715870/93/93_4354653_04.jpg"
+      ],
+      "photo_files": [
+        "photos/16742-amberside_01.jpg",
+        "photos/16742-amberside_02.jpg",
+        "photos/16742-amberside_03.jpg",
+        "photos/16742-amberside_04.jpg"
+      ],
+      "verified_date": "2026-12-24"
+    }
+  ]
+}
