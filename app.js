@@ -516,7 +516,7 @@
     if (!state.weeklyDirty) {
       els.weeklyNote.value = state.weeklyNote || "";
     }
-    if (state.weeklyUpdatedAt) {
+    if (state.weeklyNote && state.weeklyUpdatedAt) {
       setWeeklyStatus("Last saved: " + formatTimestamp(state.weeklyUpdatedAt), "saved");
     } else if (!state.weeklyNote) {
       setWeeklyStatus("No weekly note saved yet.", "");
