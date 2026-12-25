@@ -21,8 +21,8 @@
       <p class="subtitle">I-77 Corridor · Huntersville to Statesville, NC</p>
       <div class="header-meta">
         <span class="updated-badge" id="updated-badge">Last updated: Dec 24, 2026</span>
+        <span class="sync-badge" id="sync-badge">Favorites and hidden homes save automatically for both phones.</span>
       </div>
-      <button type="button" class="btn btn-share" id="share-feedback">Share Feedback with Mario</button>
     </div>
   </header>
 
@@ -44,6 +44,15 @@
   </nav>
 
   <main>
+    <section class="weekly-notes" id="weekly-notes" aria-labelledby="weekly-notes-title">
+      <h2 id="weekly-notes-title">Ask for Changes in Your Weekly Search</h2>
+      <p class="weekly-notes-help">Want to adjust price, towns, HOA limit, or features? Type a note here and tap Save—it updates only your Monday weekly condo checks.</p>
+      <label class="note-label" for="weekly-note">Your note for next Monday</label>
+      <textarea id="weekly-note" class="note-field weekly-note-field" rows="5" maxlength="2000" placeholder="Example: Please look a little farther north, or keep HOA under $250."></textarea>
+      <button type="button" class="btn btn-weekly-save" id="weekly-save">Save for Weekly Checks</button>
+      <p class="weekly-notes-status" id="weekly-status" role="status" aria-live="polite">Loading your saved note…</p>
+    </section>
+
     <section class="toolbar" id="sort-bar" aria-label="Sort listings">
       <label class="sort-label" for="sort-select">Sort by</label>
       <select id="sort-select" class="sort-select">
@@ -64,7 +73,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>Saved favorites and hidden homes stay on this phone. Weekly listing updates will not erase them.</p>
+    <p>Favorites, hidden homes, and weekly search notes save automatically and stay in sync on both phones. Weekly listing updates will not erase them.</p>
   </footer>
 
   <div class="modal-backdrop" id="dismiss-backdrop" hidden></div>
@@ -78,19 +87,6 @@
     <div class="sheet-actions">
       <button type="button" class="btn btn-secondary" id="dismiss-cancel">Cancel</button>
       <button type="button" class="btn btn-hide" id="dismiss-confirm">Hide Listing</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop" id="share-backdrop" hidden></div>
-  <div class="sheet share-sheet" id="share-sheet" role="dialog" aria-modal="true" aria-labelledby="share-title" hidden>
-    <div class="sheet-handle" aria-hidden="true"></div>
-    <h2 id="share-title">Feedback for Mario</h2>
-    <p class="sheet-help">Review this note, then share or copy it.</p>
-    <pre class="share-preview" id="share-preview"></pre>
-    <div class="sheet-actions">
-      <button type="button" class="btn btn-secondary" id="share-close">Close</button>
-      <button type="button" class="btn btn-secondary" id="share-copy">Copy to Clipboard</button>
-      <button type="button" class="btn btn-share" id="share-send">Share</button>
     </div>
   </div>
 
