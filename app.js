@@ -3,6 +3,12 @@
 
   var STORAGE_FAVORITES = "condoFinder.v1.favorites";
   var STORAGE_HIDDEN = "condoFinder.v1.hidden";
+  var STORAGE_WEEKLY = "condoFinder.v1.weeklyNote";
+  var STORAGE_PENDING = "condoFinder.v1.pending";
+  var STORAGE_WEEKLY_PENDING = "condoFinder.v1.weeklyPending";
+  var SUPABASE_URL = "https://mnlnfzryteiywlybdadn.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_OMwstZOO44DVyQz7-L-bAA_QySGX8YT";
+  var SITE_SLUG = "parents";
   var REASONS = [
     "Too far north",
     "HOA too high",
@@ -30,7 +36,16 @@
     hidden: loadHidden(),
     dismissId: null,
     dismissReasons: [],
-    editingHidden: false
+    editingHidden: false,
+    weeklyNote: loadWeeklyNote(),
+    weeklyUpdatedAt: "",
+    weeklyDirty: false,
+    weeklySaving: false,
+    weeklyPending: false,
+    dirtyIds: {},
+    pendingIds: {},
+    writeChains: {},
+    syncing: false
   };
 
   var els = {
@@ -41,7 +56,6 @@
     updatedBadge: document.getElementById("updated-badge"),
     notes: document.getElementById("search-notes"),
     notesBody: document.getElementById("search-notes-body"),
-    shareBtn: document.getElementById("share-feedback"),
     dismissBackdrop: document.getElementById("dismiss-backdrop"),
     dismissSheet: document.getElementById("dismiss-sheet"),
     dismissAddress: document.getElementById("dismiss-address"),
@@ -49,12 +63,9 @@
     dismissNote: document.getElementById("dismiss-note"),
     dismissCancel: document.getElementById("dismiss-cancel"),
     dismissConfirm: document.getElementById("dismiss-confirm"),
-    shareBackdrop: document.getElementById("share-backdrop"),
-    shareSheet: document.getElementById("share-sheet"),
-    sharePreview: document.getElementById("share-preview"),
-    shareClose: document.getElementById("share-close"),
-    shareCopy: document.getElementById("share-copy"),
-    shareSend: document.getElementById("share-send"),
+    weeklyNote: document.getElementById("weekly-note"),
+    weeklySave: document.getElementById("weekly-save"),
+    weeklyStatus: document.getElementById("weekly-status"),
     toast: document.getElementById("toast")
   };
 
@@ -76,12 +87,47 @@
     }
   }
 
+  function loadWeeklyNote() {
+    try {
+      return localStorage.getItem(STORAGE_WEEKLY) || "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function loadPending() {
+    try {
+      var raw = JSON.parse(localStorage.getItem(STORAGE_PENDING) || "[]");
+      return Array.isArray(raw) ? raw.filter(Boolean) : [];
+    } catch (err) {
+      return [];
+    }
+  }
+
+  function savePending() {
+    localStorage.setItem(STORAGE_PENDING, JSON.stringify(Object.keys(state.pendingIds)));
+  }
+
+  function markPending(id) {
+    state.pendingIds[id] = true;
+    savePending();
+  }
+
+  function clearPending(id) {
+    delete state.pendingIds[id];
+    savePending();
+  }
+
   function saveFavorites() {
     localStorage.setItem(STORAGE_FAVORITES, JSON.stringify(state.favorites));
   }
 
   function saveHidden() {
     localStorage.setItem(STORAGE_HIDDEN, JSON.stringify(state.hidden));
+  }
+
+  function saveWeeklyCache() {
+    localStorage.setItem(STORAGE_WEEKLY, state.weeklyNote || "");
   }
 
   function listings() {
@@ -98,6 +144,181 @@
 
   function isHidden(id) {
     return Boolean(state.hidden[id]);
+  }
+
+  function supabaseHeaders(extra) {
+    var headers = {
+      apikey: SUPABASE_KEY,
+      Authorization: "Bearer " + SUPABASE_KEY,
+      "Content-Type": "application/json"
+    };
+    if (extra) {
+      Object.keys(extra).forEach(function (key) {
+        headers[key] = extra[key];
+      });
+    }
+    return headers;
+  }
+
+  function parseJsonSafe(text) {
+    if (!text) return null;
+    try {
+      return JSON.parse(text);
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function supabaseRequest(path, options) {
+    return fetch(SUPABASE_URL + path, options).then(function (res) {
+      return res.text().then(function (text) {
+        var body = parseJsonSafe(text);
+        if (!res.ok) {
+          var message = (body && (body.message || body.error || body.hint)) || ("Request failed (" + res.status + ")");
+          var error = new Error(message);
+          error.status = res.status;
+          throw error;
+        }
+        return { status: res.status, body: body };
+      });
+    });
+  }
+
+  function fetchListingFeedback() {
+    return supabaseRequest("/rest/v1/listing_feedback?site_slug=eq." + SITE_SLUG + "&select=*", {
+      method: "GET",
+      headers: supabaseHeaders()
+    }).then(function (result) {
+      return Array.isArray(result.body) ? result.body : [];
+    });
+  }
+
+  function upsertListingFeedback(listingId, status, reasons, note) {
+    return supabaseRequest("/rest/v1/listing_feedback?on_conflict=site_slug,listing_id", {
+      method: "POST",
+      headers: supabaseHeaders({
+        Prefer: "resolution=merge-duplicates,return=representation"
+      }),
+      body: JSON.stringify({
+        site_slug: SITE_SLUG,
+        listing_id: listingId,
+        status: status,
+        reasons: reasons || [],
+        note: note || "",
+        updated_at: new Date().toISOString()
+      })
+    });
+  }
+
+  function fetchWeeklyNotes() {
+    return supabaseRequest("/rest/v1/weekly_search_notes?site_slug=eq." + SITE_SLUG + "&select=*", {
+      method: "GET",
+      headers: supabaseHeaders()
+    }).then(function (result) {
+      return Array.isArray(result.body) ? result.body : [];
+    });
+  }
+
+  function upsertWeeklyNotes(note) {
+    return supabaseRequest("/rest/v1/weekly_search_notes?on_conflict=site_slug", {
+      method: "POST",
+      headers: supabaseHeaders({
+        Prefer: "resolution=merge-duplicates,return=representation"
+      }),
+      body: JSON.stringify({
+        site_slug: SITE_SLUG,
+        note: note || "",
+        updated_at: new Date().toISOString()
+      })
+    });
+  }
+
+  function reasonsFromRow(row) {
+    if (Array.isArray(row.reasons)) return row.reasons.filter(Boolean);
+    if (typeof row.reasons === "string") {
+      try {
+        var parsed = JSON.parse(row.reasons);
+        return Array.isArray(parsed) ? parsed.filter(Boolean) : [];
+      } catch (err) {
+        return [];
+      }
+    }
+    return [];
+  }
+
+  function localPayloadFor(id) {
+    if (isHidden(id)) {
+      var info = state.hidden[id] || {};
+      return {
+        status: "not_interested",
+        reasons: info.reasons || [],
+        note: info.note || ""
+      };
+    }
+    if (isFavorite(id)) {
+      return { status: "favorite", reasons: [], note: "" };
+    }
+    return { status: "none", reasons: [], note: "" };
+  }
+
+  function applyRemoteFeedback(rows) {
+    var nextFavorites = [];
+    var nextHidden = {};
+    var remoteIds = {};
+
+    rows.forEach(function (row) {
+      if (!row || !row.listing_id) return;
+      remoteIds[row.listing_id] = true;
+      if (state.dirtyIds[row.listing_id] || state.pendingIds[row.listing_id]) {
+        if (isFavorite(row.listing_id)) nextFavorites.push(row.listing_id);
+        if (isHidden(row.listing_id)) nextHidden[row.listing_id] = state.hidden[row.listing_id];
+        return;
+      }
+      if (row.status === "not_interested") {
+        nextHidden[row.listing_id] = {
+          reasons: reasonsFromRow(row),
+          note: row.note || "",
+          hiddenAt: row.updated_at || new Date().toISOString()
+        };
+        if (isFavorite(row.listing_id)) nextFavorites.push(row.listing_id);
+      } else if (row.status === "favorite") {
+        nextFavorites.push(row.listing_id);
+      }
+    });
+
+    Object.keys(state.dirtyIds).concat(Object.keys(state.pendingIds)).forEach(function (id) {
+      if (isFavorite(id) && nextFavorites.indexOf(id) === -1) nextFavorites.push(id);
+      if (isHidden(id)) nextHidden[id] = state.hidden[id];
+      if (!isFavorite(id)) {
+        nextFavorites = nextFavorites.filter(function (item) { return item !== id; });
+      }
+      if (!isHidden(id)) delete nextHidden[id];
+    });
+
+    state.favorites = nextFavorites;
+    state.hidden = nextHidden;
+    saveFavorites();
+    saveHidden();
+  }
+
+  function persistListing(id) {
+    state.dirtyIds[id] = true;
+    markPending(id);
+    var previous = state.writeChains[id] || Promise.resolve();
+    var next = previous.catch(function () {}).then(function () {
+      var payload = localPayloadFor(id);
+      return upsertListingFeedback(id, payload.status, payload.reasons, payload.note);
+    }).then(function () {
+      delete state.dirtyIds[id];
+      clearPending(id);
+      showToast("Saved");
+      return true;
+    }).catch(function () {
+      showToast("Saved on this phone. Sync will retry.");
+      return false;
+    });
+    state.writeChains[id] = next;
+    return next;
   }
 
   function formatMoney(value, cents) {
@@ -124,6 +345,19 @@
     if (parts.length !== 3) return iso;
     var date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
     return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+  }
+
+  function formatTimestamp(iso) {
+    if (!iso) return "";
+    var date = new Date(iso);
+    if (isNaN(date.getTime())) return "";
+    return date.toLocaleString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      hour: "numeric",
+      minute: "2-digit"
+    });
   }
 
   function accessBadge(listing) {
@@ -220,11 +454,10 @@
   }
 
   function updateCounts() {
-    var c = counts();
-    document.getElementById("count-matches").textContent = String(c.matches);
-    document.getElementById("count-favorites").textContent = String(c.favorites);
-    document.getElementById("count-near").textContent = String(c.near);
-    document.getElementById("count-hidden").textContent = String(c.hidden);
+    document.getElementById("count-matches").textContent = String(counts().matches);
+    document.getElementById("count-favorites").textContent = String(counts().favorites);
+    document.getElementById("count-near").textContent = String(counts().near);
+    document.getElementById("count-hidden").textContent = String(counts().hidden);
   }
 
   function setTab(tab) {
@@ -271,6 +504,23 @@
       html += "</ul>";
     }
     els.notesBody.innerHTML = html;
+  }
+
+  function setWeeklyStatus(message, kind) {
+    els.weeklyStatus.textContent = message;
+    els.weeklyStatus.classList.toggle("is-saved", kind === "saved");
+    els.weeklyStatus.classList.toggle("is-error", kind === "error");
+  }
+
+  function renderWeeklyNote() {
+    if (!state.weeklyDirty) {
+      els.weeklyNote.value = state.weeklyNote || "";
+    }
+    if (state.weeklyUpdatedAt) {
+      setWeeklyStatus("Last saved: " + formatTimestamp(state.weeklyUpdatedAt), "saved");
+    } else if (!state.weeklyNote) {
+      setWeeklyStatus("No weekly note saved yet.", "");
+    }
   }
 
   function escapeHtml(value) {
@@ -507,6 +757,7 @@
     }
     saveFavorites();
     render();
+    persistListing(id);
   }
 
   function openDismiss(id, editing) {
@@ -543,59 +794,23 @@
 
   function confirmDismiss() {
     if (!state.dismissId) return;
-    state.hidden[state.dismissId] = {
+    var id = state.dismissId;
+    state.hidden[id] = {
       reasons: state.dismissReasons.slice(),
       note: els.dismissNote.value.trim(),
       hiddenAt: new Date().toISOString()
     };
-    var wasEditing = state.editingHidden;
     saveHidden();
     closeDismiss();
     render();
-    showToast(wasEditing ? "Reason updated" : "Listing hidden");
+    persistListing(id);
   }
 
   function restoreListing(id) {
     delete state.hidden[id];
     saveHidden();
     render();
-    showToast("Listing restored");
-  }
-
-  function feedbackText() {
-    var lines = [];
-    var dateLabel = formatDate(state.data && state.data.generated);
-    lines.push("Mom & Dad's Condo Finder — feedback for Mario");
-    lines.push("Last updated: " + dateLabel);
-    lines.push("");
-
-    var favs = listings().filter(function (item) {
-      return isFavorite(item.id) && !isHidden(item.id);
-    });
-    lines.push("FAVORITES (" + favs.length + ")");
-    if (!favs.length) {
-      lines.push("None yet.");
-    } else {
-      favs.forEach(function (item, i) {
-        lines.push((i + 1) + ". " + item.address + " — " + item.community);
-        lines.push("   " + formatMoney(item.price, false) + " · HOA " + formatHoa(item.hoa_monthly));
-      });
-    }
-    lines.push("");
-
-    var hiddenItems = listings().filter(function (item) { return isHidden(item.id); });
-    lines.push("HIDDEN / NOT FOR US (" + hiddenItems.length + ")");
-    if (!hiddenItems.length) {
-      lines.push("None yet.");
-    } else {
-      hiddenItems.forEach(function (item, i) {
-        var info = state.hidden[item.id] || {};
-        lines.push((i + 1) + ". " + item.address + " — " + item.community);
-        lines.push("   Reasons: " + ((info.reasons && info.reasons.length) ? info.reasons.join(", ") : "None selected"));
-        if (info.note) lines.push("   Note: " + info.note);
-      });
-    }
-    return lines.join("\n");
+    persistListing(id);
   }
 
   function showToast(message) {
@@ -604,60 +819,103 @@
     clearTimeout(showToast.timer);
     showToast.timer = setTimeout(function () {
       els.toast.hidden = true;
-    }, 2400);
+    }, 2800);
   }
 
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text);
-    }
-    return new Promise(function (resolve, reject) {
-      var area = document.createElement("textarea");
-      area.value = text;
-      document.body.appendChild(area);
-      area.select();
-      try {
-        document.execCommand("copy");
-        resolve();
-      } catch (err) {
-        reject(err);
-      }
-      document.body.removeChild(area);
+  function saveWeeklyNote() {
+    var note = els.weeklyNote.value.trim();
+    state.weeklyNote = note;
+    state.weeklyDirty = false;
+    state.weeklyPending = true;
+    saveWeeklyCache();
+    localStorage.setItem(STORAGE_WEEKLY_PENDING, "1");
+    state.weeklySaving = true;
+    els.weeklySave.disabled = true;
+    setWeeklyStatus("Saving…", "");
+    upsertWeeklyNotes(note)
+      .then(function (result) {
+        var row = Array.isArray(result.body) ? result.body[0] : result.body;
+        state.weeklyUpdatedAt = (row && row.updated_at) || new Date().toISOString();
+        state.weeklyPending = false;
+        localStorage.removeItem(STORAGE_WEEKLY_PENDING);
+        setWeeklyStatus("Saved. Last saved: " + formatTimestamp(state.weeklyUpdatedAt), "saved");
+        showToast("Saved");
+      })
+      .catch(function () {
+        setWeeklyStatus("Saved on this phone. Please tap Save again to sync.", "error");
+        showToast("Saved on this phone. Sync will retry.");
+      })
+      .then(function () {
+        state.weeklySaving = false;
+        els.weeklySave.disabled = false;
+      });
+  }
+
+  function pushLocalOnlyFeedback(rows) {
+    var remoteIds = {};
+    rows.forEach(function (row) {
+      if (row && row.listing_id) remoteIds[row.listing_id] = true;
+    });
+    var ids = {};
+    state.favorites.forEach(function (id) { ids[id] = true; });
+    Object.keys(state.hidden).forEach(function (id) { ids[id] = true; });
+    Object.keys(state.pendingIds).forEach(function (id) { ids[id] = true; });
+    var jobs = Object.keys(ids).filter(function (id) {
+      return !remoteIds[id] || state.pendingIds[id];
+    }).map(function (id) {
+      var payload = localPayloadFor(id);
+      return upsertListingFeedback(id, payload.status, payload.reasons, payload.note).then(function () {
+        clearPending(id);
+      });
+    });
+    return Promise.all(jobs).then(function () {
+      return jobs.length > 0;
     });
   }
 
-  function openSharePreview() {
-    els.sharePreview.textContent = feedbackText();
-    els.shareBackdrop.hidden = false;
-    els.shareSheet.hidden = false;
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeSharePreview() {
-    els.shareBackdrop.hidden = true;
-    els.shareSheet.hidden = true;
-    document.body.style.overflow = "";
-  }
-
-  function shareFeedback() {
-    var text = feedbackText();
-    if (navigator.share) {
-      navigator.share({
-        title: "Condo Finder feedback for Mario",
-        text: text
-      }).then(function () {
-        showToast("Feedback ready to send");
-      }).catch(function (err) {
-        if (err && err.name === "AbortError") return;
-        openSharePreview();
+  function syncListingFeedback() {
+    return fetchListingFeedback().then(function (rows) {
+      return pushLocalOnlyFeedback(rows).then(function (pushed) {
+        if (!pushed) return rows;
+        return fetchListingFeedback();
       });
-      return;
+    }).then(function (rows) {
+      applyRemoteFeedback(rows);
+      if (state.data) render();
+    });
+  }
+
+  function syncWeeklyNotes() {
+    if (state.weeklyPending) {
+      return upsertWeeklyNotes(state.weeklyNote || "").then(function (result) {
+        var saved = Array.isArray(result.body) ? result.body[0] : result.body;
+        state.weeklyPending = false;
+        localStorage.removeItem(STORAGE_WEEKLY_PENDING);
+        state.weeklyUpdatedAt = (saved && saved.updated_at) || new Date().toISOString();
+        if (!state.weeklyDirty) renderWeeklyNote();
+      });
     }
-    copyText(text).then(function () {
-      showToast("Copied to clipboard");
-      openSharePreview();
-    }).catch(function () {
-      openSharePreview();
+    return fetchWeeklyNotes().then(function (rows) {
+      var row = rows[0] || { note: "", updated_at: "" };
+      if (!state.weeklyDirty && !state.weeklySaving) {
+        state.weeklyNote = row.note || "";
+        state.weeklyUpdatedAt = row.updated_at || "";
+        saveWeeklyCache();
+        renderWeeklyNote();
+      }
+    });
+  }
+
+  function syncFromServer() {
+    if (state.syncing) return Promise.resolve();
+    state.syncing = true;
+    return Promise.all([
+      syncListingFeedback(),
+      syncWeeklyNotes()
+    ]).catch(function () {
+      setWeeklyStatus("Could not refresh saved notes. Your phone copy is still here.", "error");
+    }).then(function () {
+      state.syncing = false;
     });
   }
 
@@ -693,29 +951,16 @@
     els.dismissCancel.addEventListener("click", closeDismiss);
     els.dismissBackdrop.addEventListener("click", closeDismiss);
     els.dismissConfirm.addEventListener("click", confirmDismiss);
-    els.shareBtn.addEventListener("click", shareFeedback);
-    els.shareClose.addEventListener("click", closeSharePreview);
-    els.shareBackdrop.addEventListener("click", closeSharePreview);
-    els.shareCopy.addEventListener("click", function () {
-      copyText(feedbackText()).then(function () {
-        showToast("Copied to clipboard");
-      }).catch(function () {
-        showToast("Could not copy. Please copy the note yourself.");
-      });
+    els.weeklyNote.addEventListener("input", function () {
+      state.weeklyDirty = true;
+      setWeeklyStatus("Tap Save for Weekly Checks when you are ready.", "");
     });
-    els.shareSend.addEventListener("click", function () {
-      var text = feedbackText();
-      if (navigator.share) {
-        navigator.share({ title: "Condo Finder feedback for Mario", text: text }).catch(function () {});
-      } else {
-        copyText(text).then(function () { showToast("Copied to clipboard"); });
-      }
-    });
+    els.weeklySave.addEventListener("click", saveWeeklyNote);
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape") {
-        closeDismiss();
-        closeSharePreview();
-      }
+      if (event.key === "Escape") closeDismiss();
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") syncFromServer();
     });
   }
 
@@ -725,7 +970,17 @@
     els.listings.innerHTML = '<div class="empty-state"><h2>Listings unavailable</h2><p>Please refresh, or ask Mario to check the latest update.</p></div>';
   }
 
+  loadPending().forEach(function (id) {
+    state.pendingIds[id] = true;
+    state.dirtyIds[id] = true;
+  });
+  try {
+    state.weeklyPending = localStorage.getItem(STORAGE_WEEKLY_PENDING) === "1";
+  } catch (err) {
+    state.weeklyPending = false;
+  }
   bindUi();
+  renderWeeklyNote();
   fetch("data/listings.json", { cache: "no-store" })
     .then(function (res) {
       if (!res.ok) throw new Error("Failed to load listings");
@@ -736,6 +991,7 @@
       els.updatedBadge.textContent = "Last updated: " + formatDate(data.generated);
       renderNotes();
       render();
+      return syncFromServer();
     })
     .catch(showLoadError);
 })();

@@ -104,9 +104,12 @@ h1 {
 
 .header-meta {
   margin-top: 14px;
+  display: grid;
+  gap: 8px;
 }
 
-.updated-badge {
+.updated-badge,
+.sync-badge {
   display: inline-flex;
   align-items: center;
   min-height: 36px;
@@ -116,6 +119,11 @@ h1 {
   border: 1px solid rgba(255, 248, 239, 0.28);
   font-size: 16px;
   font-weight: 700;
+}
+
+.sync-badge {
+  font-weight: 600;
+  line-height: 1.35;
 }
 
 .btn {
@@ -136,19 +144,6 @@ h1 {
 .note-field:focus-visible {
   outline: 3px solid #f0c36a;
   outline-offset: 2px;
-}
-
-.btn-share {
-  width: 100%;
-  margin-top: 12px;
-  background: #fff8ef;
-  color: var(--terracotta-dark);
-  font-size: 18px;
-}
-
-.btn-share:hover,
-.btn-share:active {
-  background: #fff;
 }
 
 .tab-bar {
@@ -208,6 +203,66 @@ h1 {
 
 main {
   padding: 16px var(--header-pad) 32px;
+}
+
+.weekly-notes {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 16px 16px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+
+.weekly-notes h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.weekly-notes-help {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+.weekly-note-field {
+  min-height: 140px;
+  font-size: 18px;
+}
+
+.btn-weekly-save {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--terracotta);
+  color: #fff8ef;
+  font-size: 20px;
+  min-height: 56px;
+}
+
+.btn-weekly-save:hover,
+.btn-weekly-save:active {
+  background: var(--terracotta-dark);
+}
+
+.btn-weekly-save:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.weekly-notes-status {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.weekly-notes-status.is-saved {
+  color: var(--green);
+}
+
+.weekly-notes-status.is-error {
+  color: var(--rose);
 }
 
 .toolbar {
@@ -744,24 +799,6 @@ main {
   margin-top: 14px;
 }
 
-.share-sheet .sheet-actions {
-  grid-template-columns: 1fr;
-}
-
-.share-preview {
-  white-space: pre-wrap;
-  word-break: break-word;
-  background: #fbf6ee;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 12px;
-  font-family: inherit;
-  font-size: 16px;
-  margin: 0;
-  max-height: 42vh;
-  overflow: auto;
-}
-
 .toast {
   position: fixed;
   left: 50%;
@@ -783,11 +820,6 @@ main {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .btn-share {
-    width: auto;
-    min-width: 280px;
-  }
-
   .sheet {
     left: 50%;
     right: auto;
@@ -796,10 +828,6 @@ main {
     transform: translate(-50%, -50%);
     width: min(560px, calc(100% - 32px));
     border-radius: 22px;
-  }
-
-  .share-sheet .sheet-actions {
-    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 

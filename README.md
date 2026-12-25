@@ -9,7 +9,7 @@ A phone-first static site for reviewing condos along I-77 from Huntersville to S
 - `photos/` — local listing photos (4 per home)
 - `.nojekyll` — tells GitHub Pages to serve the files as-is
 
-Favorites and hidden listings are stored in the phone's `localStorage`, keyed by each listing's stable `id`. A weekly refresh should update `data/listings.json` and `photos/` only, and keep those IDs the same.
+Favorites, hidden listings (reasons and notes), and the weekly search note sync through Supabase for site slug `parents`. The phone still keeps a `localStorage` cache so the page can render immediately, then reconcile with the shared copy. A weekly refresh should update `data/listings.json` and `photos/` only, and keep those IDs the same.
 
 ## Enable GitHub Pages
 
@@ -37,6 +37,6 @@ If the repo stays private, Pages still needs a paid plan, and visitors may be as
 ## Using the site
 
 - **Matches** and **Near Misses** can be sorted by closest to Huntersville, lowest price, largest square footage, or lowest HOA.
-- **Favorite** saves a home on that phone.
-- **Not for Us** hides a home and records quick reasons plus an optional note.
-- **Share Feedback with Mario** builds a plain-text summary of favorites and hidden homes.
+- **Favorite** saves a home and syncs it to both phones.
+- **Not for Us** hides a home, records quick reasons plus an optional note, and syncs that choice.
+- **Ask for Changes in Your Weekly Search** saves a note used only for the Monday weekly condo checks.
